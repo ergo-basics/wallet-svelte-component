@@ -1,0 +1,23 @@
+# Source files
+src/
+
+# Config files
+tsconfig.json
+svelte.config.js
+vite.config.ts
+
+# Build artifacts
+.svelte-kit/
+node_modules/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# Misc
+*.log
+.DS_Store
