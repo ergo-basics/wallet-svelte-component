@@ -14,15 +14,7 @@
         "checkJs": true,
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
-        "sourceMap": true,
-        "paths": {
-            "$lib": [
-                "./src/lib"
-            ],
-            "$lib/*": [
-                "./src/lib/*"
-            ]
-        }
+        "sourceMap": true
     },
     "include": [
         "src/**/*"

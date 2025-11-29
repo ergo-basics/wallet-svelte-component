@@ -1,9 +1,9 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import { walletAddress } from "$lib/wallet/wallet-manager";
-    import * as Dialog from "$lib/components/ui/dialog";
-    import { Button } from "$lib/components/ui/button";
-    import * as Alert from "$lib/components/ui/alert";
+    import { walletAddress } from "../wallet/wallet-manager";
+    import * as Dialog from "./ui/dialog";
+    import { Button } from "./ui/button";
+    import * as Alert from "./ui/alert";
     import { AlertCircle, RefreshCw, RotateCw } from "lucide-svelte";
 
     let previousAddress: string | null = null;

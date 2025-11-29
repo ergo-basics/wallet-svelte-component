@@ -74,62 +74,70 @@
                 class="wallet-connected-button"
             >
                 <div class="flex items-center space-x-2">
-                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <div
+                        class="w-2 h-2 bg-green-500 rounded-full animate-pulse"
+                    ></div>
                     <span class="font-mono text-sm"
                         >{formatAddress($walletAddress)}</span
                     >
-                    <Badge variant="secondary" class="text-xs">
+                    <Badge variant="secondary" class="text-xs font-semibold">
                         {formatBalance($walletBalance.nanoErgs)} ERG
                     </Badge>
                 </div>
             </Button>
         </DropdownMenu.Trigger>
 
-        <DropdownMenu.Content class="w-80" align="end">
-            <DropdownMenu.Label class="px-2 py-1.5">
-                <div class="flex items-center justify-between">
-                    <span class="text-sm font-medium">Wallet Connected</span>
-                    <div class="flex items-center space-x-1">
-                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span class="text-xs text-muted-foreground">Online</span
-                        >
-                    </div>
+        <DropdownMenu.Content class="wallet-dropdown-content" align="end">
+            <div class="wallet-header">
+                <span class="text-base font-semibold">Wallet Connected</span>
+                <div class="flex items-center space-x-1.5">
+                    <div
+                        class="w-2 h-2 bg-green-500 rounded-full animate-pulse"
+                    ></div>
+                    <span class="text-xs text-green-500 font-medium"
+                        >Online</span
+                    >
                 </div>
-            </DropdownMenu.Label>
+            </div>
 
             <DropdownMenu.Separator />
 
             <!-- Address Section -->
-            <div class="px-3 py-2">
-                <div class="text-xs text-muted-foreground mb-1">Address</div>
-                <div class="flex items-center justify-between">
-                    <code class="text-xs bg-muted px-2 py-1 rounded font-mono">
-                        {formatAddress($walletAddress)}
-                    </code>
+            <div class="wallet-section">
+                <div class="section-label">Address</div>
+                <div class="flex items-center justify-between gap-2">
+                    <div class="address-code flex items-center gap-2">
+                        <div
+                            class="w-2 h-2 bg-green-500 rounded-full animate-pulse"
+                        ></div>
+                        <span class="font-mono"
+                            >{formatAddress($walletAddress)}</span
+                        >
+                    </div>
                     <div class="flex space-x-1">
                         <Button
                             variant="ghost"
                             size="sm"
-                            class="h-6 w-6 p-0"
+                            class="icon-button"
                             on:click={copyAddress}
                             title="Copy address"
                         >
-                            <Copy class="h-3 w-3" />
+                            <Copy class="h-3.5 w-3.5" />
                         </Button>
                         <Button
                             variant="ghost"
                             size="sm"
-                            class="h-6 w-6 p-0"
+                            class="icon-button"
                             on:click={openExplorer}
                             title="View in explorer"
                         >
-                            <ExternalLink class="h-3 w-3" />
+                            <ExternalLink class="h-3.5 w-3.5" />
                         </Button>
                     </div>
                 </div>
                 {#if copySuccess}
-                    <div class="text-xs text-green-600 mt-1">
-                        Address copied!
+                    <div class="text-xs text-green-500 mt-1.5 font-medium">
+                        ✓ Address copied!
                     </div>
                 {/if}
             </div>
@@ -137,62 +145,67 @@
             <DropdownMenu.Separator />
 
             <!-- Balance Section -->
-            <div class="px-3 py-2">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="text-xs text-muted-foreground">Balance</div>
+            <div class="wallet-section">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="section-label">Balance</div>
                     <Button
                         variant="ghost"
                         size="sm"
-                        class="h-6 w-6 p-0"
+                        class="icon-button"
                         on:click={refreshBalance}
                         title="Refresh balance"
                     >
-                        <RefreshCw class="h-3 w-3" />
+                        <RefreshCw class="h-3.5 w-3.5" />
                     </Button>
                 </div>
 
-                <div class="space-y-1">
-                    <div class="flex items-center justify-between">
-                        <span class="text-sm">ERG</span>
-                        <span class="text-sm font-medium">
+                <div class="space-y-2">
+                    <div class="balance-row">
+                        <span class="text-sm font-medium">ERG</span>
+                        <span class="text-sm font-bold">
                             {formatBalance($walletBalance.nanoErgs)}
                         </span>
                     </div>
 
                     {#if $walletBalance.tokens && $walletBalance.tokens.length > 0}
-                        <div class="text-xs text-muted-foreground mt-2 mb-1">
-                            Tokens
-                        </div>
-                        {#each $walletBalance.tokens.slice(0, 3) as token}
-                            <div
-                                class="flex items-center justify-between text-xs"
-                            >
-                                <span class="font-mono"
-                                    >{token.tokenId.slice(0, 8)}...</span
+                        <div class="section-label mt-3 mb-2">Tokens</div>
+                        <div class="space-y-1.5">
+                            {#each $walletBalance.tokens.slice(0, 3) as token}
+                                <div class="token-row">
+                                    <span class="font-mono text-xs"
+                                        >{token.tokenId.slice(0, 12)}...</span
+                                    >
+                                    <span class="font-semibold"
+                                        >{Number(
+                                            token.amount,
+                                        ).toLocaleString()}</span
+                                    >
+                                </div>
+                            {/each}
+                            {#if $walletBalance.tokens.length > 3}
+                                <div
+                                    class="text-xs text-muted-foreground text-center mt-2"
                                 >
-                                <span>{Number(token.amount)}</span>
-                            </div>
-                        {/each}
-                        {#if $walletBalance.tokens.length > 3}
-                            <div
-                                class="text-xs text-muted-foreground text-center"
-                            >
-                                +{$walletBalance.tokens.length - 3} more tokens
-                            </div>
-                        {/if}
+                                    +{$walletBalance.tokens.length - 3} more tokens
+                                </div>
+                            {/if}
+                        </div>
                     {/if}
                 </div>
             </div>
 
             <DropdownMenu.Separator />
 
-            <DropdownMenu.Item
-                on:click={disconnectWallet}
-                class="text-red-600 focus:text-red-600"
-            >
-                <LogOut class="h-4 w-4 mr-2" />
-                Disconnect
-            </DropdownMenu.Item>
+            <div class="p-2">
+                <Button
+                    variant="ghost"
+                    class="disconnect-button"
+                    on:click={disconnectWallet}
+                >
+                    <LogOut class="h-4 w-4 mr-2" />
+                    Disconnect
+                </Button>
+            </div>
         </DropdownMenu.Content>
     </DropdownMenu.Root>
 {:else}
@@ -205,7 +218,7 @@
             <RefreshCw class="h-4 w-4 mr-2 animate-spin" />
             Connecting...
         {:else}
-            <Wallet class="h-4 w-4 mr-2" />
+            <div class="w-2 h-2 bg-red-500 rounded-full mr-2"></div>
             Connect Wallet
         {/if}
     </Button>
@@ -218,6 +231,7 @@
         background-color: hsl(var(--background));
         border-color: hsl(var(--border));
         transition: all 0.2s ease;
+        padding: 0.5rem 1rem;
     }
 
     :global(.wallet-connected-button:hover) {
@@ -235,5 +249,106 @@
 
     :global(.wallet-connect-button:hover) {
         background-color: hsl(var(--primary) / 0.9);
+    }
+
+    /* Dropdown Content */
+    :global(.wallet-dropdown-content) {
+        min-width: 360px;
+        max-width: 400px;
+        padding: 0;
+        background: hsl(var(--background));
+        border: 1px solid hsl(var(--border));
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Header */
+    :global(.wallet-header) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        background: hsl(var(--muted) / 0.3);
+    }
+
+    /* Sections */
+    :global(.wallet-section) {
+        padding: 1rem 1.25rem;
+    }
+
+    :global(.section-label) {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: hsl(var(--muted-foreground));
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Address Code */
+    :global(.address-code) {
+        font-size: 0.875rem;
+        background-color: hsl(var(--muted) / 0.5);
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        font-family: ui-monospace, monospace;
+        border: 1px solid hsl(var(--border));
+    }
+
+    /* Icon Buttons */
+    :global(.icon-button) {
+        height: 2rem;
+        width: 2rem;
+        padding: 0;
+        border-radius: 6px;
+        transition: all 0.15s ease;
+    }
+
+    :global(.icon-button:hover) {
+        background-color: hsl(var(--accent));
+        transform: scale(1.05);
+    }
+
+    /* Balance Row */
+    :global(.balance-row) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem;
+        background: hsl(var(--muted) / 0.3);
+        border-radius: 8px;
+        border: 1px solid hsl(var(--border) / 0.5);
+    }
+
+    /* Token Row */
+    :global(.token-row) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 0.75rem;
+        background: hsl(var(--muted) / 0.2);
+        border-radius: 6px;
+        font-size: 0.875rem;
+        border: 1px solid hsl(var(--border) / 0.3);
+    }
+
+    /* Disconnect Button */
+    :global(.disconnect-button) {
+        width: 100%;
+        justify-content: flex-start;
+        color: #ef4444;
+        font-weight: 500;
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+    :global(.disconnect-button:hover) {
+        background-color: rgba(239, 68, 68, 0.1);
+        color: #dc2626;
+    }
+
+    :global(.disconnect-button:active) {
+        background-color: rgba(239, 68, 68, 0.15);
     }
 </style>

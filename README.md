@@ -13,13 +13,13 @@ Una librería de componentes Svelte para integrar fácilmente wallets de Ergo en
 
 ## 📦 Instalación
 
-### Desde GitHub
-
 ```bash
-npm install github:tu-usuario/wallet-svelte-component
+npm install wallet-svelte-component
+# o
+pnpm add wallet-svelte-component
+# o
+yarn add wallet-svelte-component
 ```
-
-El script `prepare` se ejecutará automáticamente después de la instalación, generando el directorio `dist/` con los archivos compilados.
 
 ## 🎯 Uso Básico
 
@@ -170,48 +170,6 @@ npm run check
 {/if}
 
 <WalletAddressChangeHandler />
-```
-
-## 🔧 Desarrollo
-
-```bash
-# Instalar dependencias
-npm install
-
-# Empaquetar la librería
-npm run package
-
-# Verificar tipos
-npm run check
-```
-
-## 🐛 Troubleshooting
-
-### Error: "Cannot find module"
-
-Si ves errores como `Cannot find module 'wallet-svelte-component'`, asegúrate de que:
-
-1. El script `prepare` se haya ejecutado correctamente durante la instalación
-2. El directorio `dist/` existe en `node_modules/wallet-svelte-component/`
-3. Ejecuta manualmente: `cd node_modules/wallet-svelte-component && npm run package`
-
-### Estilos no se aplican
-
-La librería usa Tailwind CSS. Asegúrate de:
-
-1. Tener Tailwind CSS instalado en tu proyecto
-2. Configurar las variables CSS personalizadas en tu archivo de estilos global
-3. Incluir los componentes de la librería en tu configuración de Tailwind:
-
-```js
-// tailwind.config.js
-module.exports = {
-  content: [
-    './src/**/*.{html,js,svelte,ts}',
-    './node_modules/wallet-svelte-component/**/*.svelte'
-  ],
-  // ...
-}
 ```
 
 ## 🤝 Contribuir

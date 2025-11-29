@@ -6,11 +6,11 @@
         walletConnecting,
         walletError,
         walletConnected,
-    } from "$lib/wallet/wallet-manager";
-    import * as Dialog from "$lib/components/ui/dialog";
-    import { Button } from "$lib/components/ui/button";
-    import { Badge } from "$lib/components/ui/badge";
-    import * as Alert from "$lib/components/ui/alert";
+    } from "../wallet/wallet-manager";
+    import * as Dialog from "./ui/dialog";
+    import { Button } from "./ui/button";
+    import { Badge } from "./ui/badge";
+    import * as Alert from "./ui/alert";
     import {
         ExternalLink,
         Download,
