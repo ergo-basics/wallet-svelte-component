@@ -64,7 +64,13 @@
 <Dialog.Root bind:open>
     <Dialog.Content class="sm:max-w-md">
         <Dialog.Header>
-            <Dialog.Title class="text-center text-xl font-semibold">
+            <Dialog.Title
+                class="text-center text-xl font-semibold flex items-center justify-center gap-2"
+            >
+                <div
+                    class="w-2 h-2 rounded-full"
+                    style="background-color: #ef4444;"
+                ></div>
                 Connect Wallet
             </Dialog.Title>
             <Dialog.Description
@@ -109,7 +115,10 @@
                                             }}
                                         />
                                     </div>
-                                    <div class="text-left">
+                                    <div
+                                        class="text-left"
+                                        style="margin-left: 1rem;"
+                                    >
                                         <div class="font-medium">
                                             {wallet.name}
                                         </div>

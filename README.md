@@ -1,27 +1,29 @@
 # Ergo Wallet Svelte Component
 
-Una librería de componentes Svelte para integrar fácilmente wallets de Ergo en tus aplicaciones.
+A Svelte component library to easily integrate Ergo wallets into your applications.
 
-## 🚀 Características
+## 🚀 Features
 
-- ✅ **Componente Wallet listo para usar** - Botón de conexión con dropdown de información
-- ✅ **Soporte para múltiples wallets** - Nautilus y SAFEW
-- ✅ **Detección automática** - Detecta qué wallets están instaladas
-- ✅ **Gestión de estado reactiva** - Usando Svelte stores
-- ✅ **TypeScript** - Completamente tipado
-- ✅ **UI Components incluidos** - No necesitas shadcn-svelte
+* ✅ **Ready-to-use Wallet Component** – Connection button with dropdown info
+* ✅ **Multi-wallet support** – Nautilus and SAFEW
+* ✅ **Automatic detection** – Detects which wallets are installed
+* ✅ **Reactive state management** – Using Svelte stores
+* ✅ **TypeScript** – Fully typed
+* ✅ **Included UI Components** – No need for shadcn-svelte
 
-## 📦 Instalación
+## 📦 Installation
+
+Since the package is hosted on GitHub, install it with:
 
 ```bash
-npm install wallet-svelte-component
-# o
-pnpm add wallet-svelte-component
-# o
-yarn add wallet-svelte-component
+npm install github:reputation-systems/wallet-svelte-component
+# or
+pnpm add github:reputation-systems/wallet-svelte-component
+# or
+yarn add github:reputation-systems/wallet-svelte-component
 ```
 
-## 🎯 Uso Básico
+## 🎯 Basic Usage
 
 ```svelte
 <script>
@@ -35,10 +37,12 @@ yarn add wallet-svelte-component
 
 ### WalletButton
 
-Componente principal que muestra un botón para conectar/desconectar la wallet.
+Main component that displays a button to connect/disconnect the wallet.
 
 **Props:**
-- `explorerUrl` (opcional): URL del explorador de bloques. Por defecto: `"https://explorer.ergoplatform.com/en/addresses/"`
+
+* `explorerUrl` (optional): Block explorer URL. Default:
+  `"https://explorer.ergoplatform.com/en/addresses/"`
 
 ```svelte
 <WalletButton explorerUrl="https://explorer.ergoplatform.com/en/addresses/" />
@@ -46,7 +50,7 @@ Componente principal que muestra un botón para conectar/desconectar la wallet.
 
 ### Stores
 
-Puedes acceder al estado de la wallet usando los stores exportados:
+You can access the wallet state using the exported stores:
 
 ```svelte
 <script>
@@ -59,21 +63,22 @@ Puedes acceder al estado de la wallet usando los stores exportados:
 </script>
 
 {#if $walletConnected}
-  <p>Dirección: {$walletAddress}</p>
+  <p>Address: {$walletAddress}</p>
   <p>Balance: {Number($walletBalance.nanoErgs) / 1e9} ERG</p>
 {/if}
 ```
 
 ### WalletManager
 
-Gestiona la conexión y estado de las wallets.
+Handles wallet connection and state.
 
-**Métodos:**
-- `connectWallet(walletId: string)`: Conecta una wallet específica
-- `disconnectWallet()`: Desconecta la wallet actual
-- `refreshBalance()`: Actualiza el balance
-- `openModal()`: Abre el modal de selección de wallet
-- `closeModal()`: Cierra el modal
+**Methods:**
+
+* `connectWallet(walletId: string)`: Connects a specific wallet
+* `disconnectWallet()`: Disconnects the current wallet
+* `refreshBalance()`: Refreshes the balance
+* `openModal()`: Opens the wallet selection modal
+* `closeModal()`: Closes the modal
 
 ```svelte
 <script>
@@ -87,7 +92,7 @@ Gestiona la conexión y estado de las wallets.
 
 ### WalletAddressChangeHandler
 
-Componente que detecta cambios de dirección y solicita al usuario refrescar la página.
+Component that detects address changes and prompts the user to refresh the page.
 
 ```svelte
 <script>
@@ -97,11 +102,11 @@ Componente que detecta cambios de dirección y solicita al usuario refrescar la 
 <WalletAddressChangeHandler />
 ```
 
-## 🎨 Estilos
+## 🎨 Styling
 
-La librería usa Tailwind CSS para los estilos. Asegúrate de tener Tailwind configurado en tu proyecto.
+The library uses Tailwind CSS for styling. Make sure Tailwind is configured in your project.
 
-Variables CSS que puedes personalizar:
+CSS variables you can customize:
 
 ```css
 :root {
@@ -117,20 +122,20 @@ Variables CSS que puedes personalizar:
 }
 ```
 
-## 🔧 Desarrollo
+## 🔧 Development
 
 ```bash
-# Instalar dependencias
+# Install dependencies
 npm install
 
-# Empaquetar la librería
+# Package the library
 npm run package
 
-# Verificar tipos
+# Type checking
 npm run check
 ```
 
-## 📝 Ejemplo Completo
+## 📝 Full Example
 
 ```svelte
 <script>
@@ -144,14 +149,14 @@ npm run check
 </script>
 
 <header>
-  <h1>Mi App Ergo</h1>
+  <h1>My Ergo App</h1>
   <WalletButton />
 </header>
 
 {#if $walletConnected}
   <main>
-    <h2>Bienvenido!</h2>
-    <p>Dirección: {$walletAddress}</p>
+    <h2>Welcome!</h2>
+    <p>Address: {$walletAddress}</p>
     <p>Balance: {Number($walletBalance.nanoErgs) / 1e9} ERG</p>
     
     {#if $walletBalance.tokens.length > 0}
@@ -165,23 +170,23 @@ npm run check
   </main>
 {:else}
   <main>
-    <p>Por favor, conecta tu wallet para continuar</p>
+    <p>Please connect your wallet to continue</p>
   </main>
 {/if}
 
 <WalletAddressChangeHandler />
 ```
 
-## 🤝 Contribuir
+## 🤝 Contributing
 
-Las contribuciones son bienvenidas! Por favor, abre un issue o pull request.
+Contributions are welcome! Please open an issue or pull request.
 
-## 📄 Licencia
+## 📄 License
 
 MIT
 
-## 🔗 Enlaces
+## 🔗 Links
 
-- [Ergo Platform](https://ergoplatform.org/)
-- [Nautilus Wallet](https://github.com/capt-nemo429/nautilus-wallet)
-- [SAFEW Wallet](https://github.com/ThierryM1212/SAFEW)
+* **Ergo Platform** – [https://ergoplatform.org/](https://ergoplatform.org/)
+* **Nautilus Wallet** – [https://github.com/capt-nemo429/nautilus-wallet](https://github.com/capt-nemo429/nautilus-wallet)
+* **SAFEW Wallet** – [https://github.com/ThierryM1212/SAFEW](https://github.com/ThierryM1212/SAFEW)

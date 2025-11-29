@@ -108,7 +108,8 @@
                 <div class="flex items-center justify-between gap-2">
                     <div class="address-code flex items-center gap-2">
                         <div
-                            class="w-2 h-2 bg-green-500 rounded-full animate-pulse"
+                            class="w-2 h-2 rounded-full animate-pulse"
+                            style="background-color: #22c55e;"
                         ></div>
                         <span class="font-mono"
                             >{formatAddress($walletAddress)}</span
@@ -218,7 +219,10 @@
             <RefreshCw class="h-4 w-4 mr-2 animate-spin" />
             Connecting...
         {:else}
-            <div class="w-2 h-2 bg-red-500 rounded-full mr-2"></div>
+            <div
+                class="w-2 h-2 rounded-full mr-2"
+                style="background-color: #ef4444;"
+            ></div>
             Connect Wallet
         {/if}
     </Button>
