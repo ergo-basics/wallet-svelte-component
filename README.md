@@ -16,11 +16,11 @@ A Svelte component library to easily integrate Ergo wallets into your applicatio
 Since the package is hosted on GitHub, install it with:
 
 ```bash
-npm install github:reputation-systems/wallet-svelte-component
+npm install github:ergo-basics/wallet-svelte-component
 # or
-pnpm add github:reputation-systems/wallet-svelte-component
+pnpm add github:ergo-basics/wallet-svelte-component
 # or
-yarn add github:reputation-systems/wallet-svelte-component
+yarn add github:ergo-basics/wallet-svelte-component
 ```
 
 ## 🎯 Basic Usage
