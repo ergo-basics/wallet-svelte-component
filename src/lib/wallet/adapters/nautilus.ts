@@ -1,5 +1,7 @@
 import { BaseWalletAdapter } from './base';
 import type { WalletBalance, WalletDownloadUrls } from '../types';
+import { explorerUri } from '../config';
+import { get } from 'svelte/store';
 
 export class NautilusWalletAdapter extends BaseWalletAdapter {
     id = 'nautilus';
@@ -86,7 +88,7 @@ export class NautilusWalletAdapter extends BaseWalletAdapter {
             const addr = address || await this.getChangeAddress();
 
             // Use the same API endpoint as the existing platform
-            const response = await fetch(`https://api.ergoplatform.com/api/v1/addresses/${addr}/balance/confirmed`);
+            const response = await fetch(get(explorerUri)+`/api/v1/addresses/${addr}/balance/confirmed`);
             if (!response.ok) {
                 throw new Error(`API request failed with status: ${response.status}`);
             }

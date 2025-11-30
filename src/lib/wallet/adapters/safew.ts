@@ -1,5 +1,7 @@
 import { BaseWalletAdapter } from './base';
 import type { WalletBalance, WalletDownloadUrls } from '../types';
+import { explorerUri } from '../config';
+import { get } from 'svelte/store';
 
 export class SafewWalletAdapter extends BaseWalletAdapter {
     id = 'safew';
@@ -90,7 +92,7 @@ export class SafewWalletAdapter extends BaseWalletAdapter {
 
             const addr = address || await this.getChangeAddress();
 
-            const response = await fetch(`https://api.ergoplatform.com/api/v1/addresses/${addr}/balance/confirmed`);
+            const response = await fetch(get(explorerUri)+`/api/v1/addresses/${addr}/balance/confirmed`);
             if (!response.ok) {
                 throw new Error(`API request failed with status: ${response.status}`);
             }
@@ -155,7 +157,7 @@ export class SafewWalletAdapter extends BaseWalletAdapter {
 
             // SafeW doesn't expose get_current_height() method
             // Fetch from Ergo Explorer API instead
-            const response = await fetch('https://api.ergoplatform.com/api/v1/blocks?limit=1&offset=0');
+            const response = await fetch(get(explorerUri)+'/api/v1/blocks?limit=1&offset=0');
             if (!response.ok) {
                 throw new Error(`Failed to fetch current height: ${response.status}`);
             }

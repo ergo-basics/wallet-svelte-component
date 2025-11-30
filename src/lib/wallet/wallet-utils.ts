@@ -102,11 +102,6 @@ export async function submitTransaction(signedTx: any): Promise<string> {
  * @returns Promise of UTXO boxes
  */
 export async function getUtxos(filter?: { tokens?: Array<{ tokenId: string; amount?: string }> }): Promise<any[]> {
-    if (walletManager && walletManager.isConnected()) {
-        return await walletManager.getUtxos(filter);
-    }
-
-    // Fallback to direct ergo call
     if (typeof window !== 'undefined' && window.ergo) {
         return await window.ergo.get_utxos(filter);
     }
