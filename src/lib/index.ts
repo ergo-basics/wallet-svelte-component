@@ -4,6 +4,8 @@ export * from './wallet/types';
 export * from './wallet/adapters/base';
 export * from './wallet/adapters/nautilus';
 export * from './wallet/adapters/safew';
+export * from './wallet/config';
+export * from './wallet/wallet-utils';
 
 // Components
 export { default as WalletButton } from './components/WalletButton.svelte';
