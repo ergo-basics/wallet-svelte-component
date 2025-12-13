@@ -9,24 +9,25 @@
     let previousAddress: string | null = null;
     let showRefreshDialog = false;
     let isRefreshing = false;
+    let isInitialized = false; // ✅ prevents false triggers on first load
 
-    // Track wallet address changes (using derived store)
-    $: if ($walletAddress !== previousAddress) {
-        // Only act when we have a valid new address and a previous address existed
-        if (
-            previousAddress !== null &&
-            $walletAddress &&
-            $walletAddress !== ""
-        ) {
-            console.log(
-                "WalletAddressChangeHandler: Address changed from",
-                previousAddress,
-                "to",
-                $walletAddress,
-            );
-            handleAddressChange();
+    // Track wallet address changes safely
+    $: {
+        if (!isInitialized) {
+            previousAddress = $walletAddress || null;
+            isInitialized = true;
+        } else if ($walletAddress !== previousAddress) {
+            if (previousAddress && $walletAddress) {
+                console.log(
+                    "WalletAddressChangeHandler: Address changed from",
+                    previousAddress,
+                    "to",
+                    $walletAddress
+                );
+                handleAddressChange();
+            }
+            previousAddress = $walletAddress || null;
         }
-        previousAddress = $walletAddress || null;
     }
 
     function handleAddressChange() {
@@ -37,12 +38,11 @@
         isRefreshing = true;
         showRefreshDialog = false;
 
-        // Trigger a soft refresh by navigating to the same page
-        // This will cause components to re-fetch data
+        // Notify app without full reload
         window.dispatchEvent(
             new CustomEvent("wallet-address-changed", {
                 detail: { newAddress: $walletAddress },
-            }),
+            })
         );
 
         setTimeout(() => {
@@ -51,24 +51,19 @@
     }
 
     function handleHardRefresh() {
-        // Store a flag in sessionStorage to show a success message after reload
         sessionStorage.setItem("wallet_address_changed", "true");
-
-        // Hard refresh the page
         window.location.reload();
     }
 
-    // Check if we just did a hard refresh
     onMount(() => {
         if (sessionStorage.getItem("wallet_address_changed") === "true") {
             sessionStorage.removeItem("wallet_address_changed");
-            // Could show a toast notification here if you have a toast system
             console.log("Wallet address change refresh completed");
         }
     });
 </script>
 
-<!-- Refresh Dialog for Wallet Address Changes -->
+<!-- Refresh Dialog -->
 <Dialog.Root bind:open={showRefreshDialog}>
     <Dialog.Content class="sm:max-w-md">
         <Dialog.Header>
@@ -140,7 +135,7 @@
     </Dialog.Content>
 </Dialog.Root>
 
-<!-- Loading indicator for soft refresh -->
+<!-- Soft Refresh Loader -->
 {#if isRefreshing}
     <div
         class="fixed bottom-4 right-4 bg-background border rounded-lg shadow-lg p-3 flex items-center gap-2 z-50"
@@ -155,3 +150,4 @@
         @apply border-orange-200;
     }
 </style>
+
