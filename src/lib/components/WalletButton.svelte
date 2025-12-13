@@ -10,6 +10,7 @@
     import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
     import { Badge } from "$lib/components/ui/badge";
     import WalletModal from "./WalletModal.svelte";
+    import ErgoPayRequestHandler from "./ErgoPayRequestHandler.svelte";
     import {
         Copy,
         ExternalLink,
@@ -229,6 +230,8 @@
 {/if}
 
 <WalletModal bind:open={showModal} />
+
+<ErgoPayRequestHandler />
 
 <style>
     :global(.wallet-connected-button) {

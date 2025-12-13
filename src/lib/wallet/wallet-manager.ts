@@ -2,6 +2,7 @@ import { writable, derived, get } from 'svelte/store';
 import type { WalletState, WalletInfo, WalletConnector, ErgoWalletAdapter } from './types';
 import { NautilusWalletAdapter } from './adapters/nautilus';
 import { SafewWalletAdapter } from './adapters/safew';
+import { ErgoPayWalletAdapter } from './adapters/ergopay';
 
 // Create wallet store
 const createWalletStore = () => {
@@ -76,6 +77,18 @@ const walletConnectors: WalletConnector[] = [
             browserExtension: 'https://github.com/ThierryM1212/SAFEW'
         },
         createConnector: () => new SafewWalletAdapter()
+    },
+    {
+        id: 'ergopay',
+        name: 'ErgoPay',
+        shortName: 'ErgoPay',
+        iconUrl: '/wallet-icons/ergopay.png',
+        iconBackground: '#ef4444',
+        iconAccent: '#ef4444',
+        downloadUrls: {
+            mobile: 'https://github.com/ergoplatform/ergo-wallet-app/releases'
+        },
+        createConnector: () => new ErgoPayWalletAdapter()
     }
 ];
 
