@@ -5,7 +5,7 @@ A Svelte component library to easily integrate Ergo wallets into your applicatio
 ## 🚀 Features
 
 * ✅ **Ready-to-use Wallet Component** – Connection button with dropdown info
-* ✅ **Multi-wallet support** – Nautilus and SAFEW
+* ✅ **Multi-wallet support** – Nautilus, SAFEW, and ErgoPay
 * ✅ **Automatic detection** – Detects which wallets are installed
 * ✅ **Reactive state management** – Using Svelte stores
 * ✅ **TypeScript** – Fully typed
