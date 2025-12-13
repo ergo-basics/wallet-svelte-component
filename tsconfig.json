@@ -14,10 +14,15 @@
         "checkJs": true,
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
-        "sourceMap": true
+        "sourceMap": true,
+        "typeRoots": [
+            "./node_modules/@types",
+            "./src/lib/types"
+        ]
     },
     "include": [
-        "src/**/*"
+        "src/**/*",
+        "src/lib/types/**/*"
     ],
     "exclude": [
         "node_modules",
