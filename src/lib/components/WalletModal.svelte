@@ -7,10 +7,12 @@
         walletError,
         walletConnected,
     } from "../wallet/wallet-manager";
+
     import * as Dialog from "./ui/dialog";
     import { Button } from "./ui/button";
     import { Badge } from "./ui/badge";
     import * as Alert from "./ui/alert";
+
     import {
         ExternalLink,
         Download,
@@ -19,30 +21,41 @@
     } from "lucide-svelte";
 
     export let open = false;
+
     let connectingWalletId: string | null = null;
 
-    $: if (!open) {
-        walletManager.closeModal();
+    interface WalletDownloadUrls {
+        browserExtension?: string;
+        chrome?: string;
+        firefox?: string;
+        edge?: string;
+        safari?: string;
     }
 
-    // Auto-close modal when wallet connects successfully
-    $: if ($walletConnected && open) {
+    // Close modal only on successful connection
+    $: if ($walletConnected && !$walletError && open) {
         open = false;
         connectingWalletId = null;
     }
 
     async function handleWalletConnect(walletId: string) {
         connectingWalletId = walletId;
-        const success = await walletManager.connectWallet(walletId);
-        if (!success) {
+
+        try {
+            const success = await walletManager.connectWallet(walletId);
+            if (!success) {
+                connectingWalletId = null;
+            }
+        } catch (error) {
+            console.error("Wallet connection failed:", error);
             connectingWalletId = null;
         }
-        // If successful, the modal will auto-close via the reactive statement above
     }
 
-    function handleInstallWallet(downloadUrls: any) {
-        // Detect browser and open appropriate download link
-        const userAgent = navigator.userAgent.toLowerCase();
+    function handleInstallWallet(downloadUrls: WalletDownloadUrls) {
+        if (typeof window === "undefined") return;
+
+        const userAgent = window.navigator.userAgent.toLowerCase();
         let downloadUrl = downloadUrls.browserExtension;
 
         if (userAgent.includes("chrome") && downloadUrls.chrome) {
@@ -56,7 +69,7 @@
         }
 
         if (downloadUrl) {
-            window.open(downloadUrl, "_blank");
+            window.open(downloadUrl, "_blank", "noopener,noreferrer");
         }
     }
 </script>
@@ -64,19 +77,12 @@
 <Dialog.Root bind:open>
     <Dialog.Content class="sm:max-w-md">
         <Dialog.Header>
-            <Dialog.Title
-                class="text-center text-xl font-semibold flex items-center justify-center gap-2"
-            >
-                <div
-                    class="w-2 h-2 rounded-full"
-                    style="background-color: #ef4444;"
-                ></div>
+            <Dialog.Title class="text-center text-xl font-semibold flex justify-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-red-500 mt-2"></span>
                 Connect Wallet
             </Dialog.Title>
-            <Dialog.Description
-                class="text-center text-sm text-muted-foreground"
-            >
-                Choose your preferred Ergo wallet to connect
+            <Dialog.Description class="text-center text-sm text-muted-foreground">
+                Choose your preferred Ergo wallet
             </Dialog.Description>
         </Dialog.Header>
 
@@ -95,12 +101,11 @@
                         {#if wallet.installed}
                             <Button
                                 variant="outline"
-                                class="w-full h-16 justify-between p-4 hover:bg-accent/50 transition-colors"
-                                disabled={$walletConnecting ||
-                                    connectingWalletId === wallet.id}
+                                class="w-full h-16 justify-between p-4"
+                                disabled={$walletConnecting || connectingWalletId === wallet.id}
                                 on:click={() => handleWalletConnect(wallet.id)}
                             >
-                                <div class="flex items-center space-x-3">
+                                <div class="flex items-center gap-3">
                                     <div
                                         class="w-8 h-8 rounded-full flex items-center justify-center"
                                         style="background-color: {wallet.iconBackground}"
@@ -109,113 +114,74 @@
                                             src={wallet.iconUrl}
                                             alt={wallet.name}
                                             class="w-6 h-6"
-                                            on:error={(e) => {
-                                                // Fallback to a generic wallet icon if image fails to load
-                                                e.target.style.display = "none";
-                                            }}
+                                            on:error={(e) =>
+                                                ((e.target as HTMLImageElement).style.display = "none")
+                                            }
                                         />
                                     </div>
-                                    <div
-                                        class="text-left"
-                                        style="margin-left: 1rem;"
-                                    >
-                                        <div class="font-medium">
-                                            {wallet.name}
-                                        </div>
-                                        <div
-                                            class="text-xs text-muted-foreground"
-                                        >
-                                            {wallet.shortName || wallet.name}
+
+                                    <div class="text-left">
+                                        <div class="font-medium">{wallet.name}</div>
+                                        <div class="text-xs text-muted-foreground">
+                                            {wallet.shortName ?? wallet.name}
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="flex items-center space-x-2">
+                                <div class="flex items-center gap-2">
                                     {#if connectingWalletId === wallet.id}
-                                        <Badge
-                                            variant="secondary"
-                                            class="text-xs"
-                                        >
-                                            Connecting...
-                                        </Badge>
+                                        <Badge variant="secondary">Connecting</Badge>
                                         <Loader2 class="h-4 w-4 animate-spin" />
                                     {:else}
-                                        <Badge
-                                            variant="secondary"
-                                            class="text-xs"
-                                        >
-                                            Installed
-                                        </Badge>
+                                        <Badge variant="secondary">Installed</Badge>
                                     {/if}
                                 </div>
                             </Button>
                         {:else}
-                            <div class="wallet-option-disabled">
-                                <div
-                                    class="flex items-center justify-between w-full p-4"
-                                >
-                                    <div class="flex items-center space-x-3">
-                                        <div
-                                            class="w-8 h-8 rounded-full flex items-center justify-center opacity-50"
-                                            style="background-color: {wallet.iconBackground}"
-                                        >
-                                            <img
-                                                src={wallet.iconUrl}
-                                                alt={wallet.name}
-                                                class="w-6 h-6 opacity-50"
-                                                on:error={(e) => {
-                                                    e.target.style.display =
-                                                        "none";
-                                                }}
-                                            />
-                                        </div>
-                                        <div class="text-left">
-                                            <div
-                                                class="font-medium text-muted-foreground"
-                                            >
-                                                {wallet.name}
-                                            </div>
-                                            <div
-                                                class="text-xs text-muted-foreground"
-                                            >
-                                                Not installed
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <Button
-                                        variant="ghost"
-                                        size="sm"
-                                        class="text-xs"
-                                        on:click={() =>
-                                            handleInstallWallet(
-                                                wallet.downloadUrls,
-                                            )}
+                            <div class="wallet-option-disabled flex justify-between items-center p-4">
+                                <div class="flex items-center gap-3 opacity-60">
+                                    <div
+                                        class="w-8 h-8 rounded-full flex items-center justify-center"
+                                        style="background-color: {wallet.iconBackground}"
                                     >
-                                        <Download class="h-3 w-3 mr-1" />
-                                        Install
-                                        <ExternalLink class="h-3 w-3 ml-1" />
-                                    </Button>
+                                        <img
+                                            src={wallet.iconUrl}
+                                            alt={wallet.name}
+                                            class="w-6 h-6"
+                                        />
+                                    </div>
+                                    <div>
+                                        <div class="font-medium">{wallet.name}</div>
+                                        <div class="text-xs">Not installed</div>
+                                    </div>
                                 </div>
+
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    on:click={() => handleInstallWallet(wallet.downloadUrls)}
+                                >
+                                    <Download class="h-3 w-3 mr-1" />
+                                    Install
+                                    <ExternalLink class="h-3 w-3 ml-1" />
+                                </Button>
                             </div>
                         {/if}
                     </div>
                 {/each}
             </div>
 
-            <div class="text-center pt-4">
-                <p class="text-xs text-muted-foreground">
-                    New to Ergo wallets?
-                    <a
-                        href="https://ergoplatform.org/en/wallets/"
-                        target="_blank"
-                        class="text-primary hover:underline"
-                    >
-                        Learn more
-                        <ExternalLink class="h-3 w-3 inline ml-1" />
-                    </a>
-                </p>
-            </div>
+            <p class="text-xs text-center text-muted-foreground pt-4">
+                New to Ergo wallets?
+                <a
+                    href="https://ergoplatform.org/en/wallets/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-primary hover:underline ml-1"
+                >
+                    Learn more <ExternalLink class="h-3 w-3 inline" />
+                </a>
+            </p>
         </div>
     </Dialog.Content>
 </Dialog.Root>
@@ -226,14 +192,6 @@
     }
 
     .wallet-option-disabled {
-        @apply rounded-lg border border-border bg-muted/30 overflow-hidden;
-    }
-
-    :global(.wallet-option .lucide) {
-        @apply transition-transform;
-    }
-
-    :global(.wallet-option:hover .lucide) {
-        @apply scale-110;
+        @apply rounded-lg border border-border bg-muted/30;
     }
 </style>
