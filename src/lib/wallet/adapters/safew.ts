@@ -1,4 +1,6 @@
-import { BaseWalletAdapter } from './base';
+/// <reference types="../../types/wallet-types.d.ts" />
+
+import { BaseWalletAdapter} from './base';
 import type { WalletBalance, WalletDownloadUrls } from '../types';
 import { explorerUri } from '../config';
 import { get } from 'svelte/store';
